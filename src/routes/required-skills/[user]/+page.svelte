@@ -1,8 +1,9 @@
 <script lang="ts">
   import { ArrowRight, ChevronDown, ChevronUp, ClipboardPen, Dot, GraduationCap } from '@lucide/svelte/icons';
   import { REQUIRED_SKILL_STAGES } from '@ord/shared';
-  import { Accordion } from '@skeletonlabs/skeleton-svelte';
+  import { Accordion, Collapsible } from '@skeletonlabs/skeleton-svelte';
   import { Crumb, CrumbHome, CrumbLink, CrumbPage, CrumbSeparator } from '$lib/components/breadcrumb/index';
+  import ModuleRichText from '$lib/components/module_rich_text.svelte';
   import RequiredSkillDialog from '$lib/components/required_skill_dialog.svelte';
   import type { ProgressState, RequiredSkill } from '$lib/server/required_skills';
   import { formatDateNumeric, formatDateTextWithYear } from '$lib/util/datetime';
@@ -129,26 +130,45 @@
                 </ul>
               </div>
 
-              <div>
-                <div class="muted-text text-sm mb-1.5">
-                  RELATED DRILLS
+              {#if skill.module}
+                <div>
+                  <div class="muted-text text-sm mb-1.5">
+                    DRILLS
+                  </div>
+                  <Collapsible class="border border-(--faded-dark-color) dark:border-(--faded-light-color) rounded-md">
+                    <Collapsible.Trigger class="group flex w-full justify-between items-center gap-3 p-3 text-left font-semibold strong-hover">
+                      {skill.module.title}
+                      <ChevronDown size={20} class="shrink-0 group-data-[state=open]:rotate-180" />
+                    </Collapsible.Trigger>
+                    <Collapsible.Content class="px-3 pb-3">
+                      <ModuleRichText text={skill.module.text} />
+                    </Collapsible.Content>
+                    <a
+                        class="flex
+                               justify-between
+                               items-center
+                               gap-3
+                               min-h-11
+                               px-3
+                               py-2.5
+                               border-t
+                               border-(--faded-dark-color)
+                               dark:border-(--faded-light-color)
+                               rounded-b-md
+                               text-sm
+                               transition-colors
+                               ease-out
+                               duration-200
+                               hover:bg-(--light-color)
+                               dark:hover:text-(--dark-color)"
+                        href="/beginner-modules?main_tag={skill.module.main_tag.slug}"
+                    >
+                      <span>More <span class="font-semibold">{skill.module.main_tag.name}</span> drills</span>
+                      <ArrowRight size={18} class="shrink-0" />
+                    </a>
+                  </Collapsible>
                 </div>
-                <a
-                    class="link
-                           text-center
-                           text-xs
-                           rounded-sm
-                           shadow-sm
-                           px-2
-                           py-1
-                           text-(--very-light-color)
-                           w-min"
-                    style={`background-color: ${skill.module_tag.color}`}
-                    href="/beginner-modules?main_tag={skill.module_tag.slug}"
-                >
-                  {skill.module_tag.name}
-                </a>
-              </div>
+              {/if}
 
               <div class="flex flex-col gap-2">
                 <div class="muted-text text-sm">

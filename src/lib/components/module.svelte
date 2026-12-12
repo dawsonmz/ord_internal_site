@@ -1,8 +1,7 @@
 <script lang="ts">
   import { Dot } from '@lucide/svelte/icons';
-  import { PortableText } from '@portabletext/svelte';
   import { Tabs } from '@skeletonlabs/skeleton-svelte';
-  import PortableModuleImage from '$lib/components/portable_text/portable_module_image.svelte';
+  import ModuleRichText from '$lib/components/module_rich_text.svelte';
   import TabControl from '$lib/components/tab_control.svelte';
 
   let { module, tabStates, index } = $props();
@@ -10,8 +9,6 @@
   let isShort = $derived(tabStates[index] == 'Short');
   let isDetailed = $derived(tabStates[index] == 'Detailed');
   let isAdvanced = $derived(tabStates[index] == 'Advanced');
-
-  const components = { types: { image: PortableModuleImage } };
 </script>
 
 <div class="flex items-center gap-1 text-base">
@@ -40,22 +37,16 @@
   </Tabs.List>
 
   <Tabs.Content value='Short'>
-    <div class="rich-text">
-      <PortableText value={module.short_text} {components} />
-    </div>
+    <ModuleRichText text={module.short_text} />
   </Tabs.Content>
   {#if module.detailed_text}
     <Tabs.Content value='Detailed'>
-      <div class="rich-text">
-        <PortableText value={module.detailed_text} {components} />
-      </div>
+      <ModuleRichText text={module.detailed_text} />
     </Tabs.Content>
   {/if}
   {#if module.advanced_text}
     <Tabs.Content value='Advanced'>
-      <div class="rich-text">
-        <PortableText value={module.advanced_text} {components} />
-      </div>
+      <ModuleRichText text={module.advanced_text} />
     </Tabs.Content>
   {/if}
 </Tabs>

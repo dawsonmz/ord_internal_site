@@ -1,7 +1,6 @@
 import { type RequiredSkillStage } from '@ord/shared';
 import { error } from '@sveltejs/kit';
 import { type FieldUpdate, getCollectionGroupDocuments, getDocument, getDocuments, patchDocument } from '$lib/server/firestore';
-import { type ModuleTag } from '$lib/server/modules';
 import { getSanityClient } from '$lib/server/sanity';
 import { getUser } from '$lib/server/users';
 
@@ -13,7 +12,14 @@ export interface RequiredSkill {
   slug: string,
   importance: string,
   key_points: string[],
-  module_tag: ModuleTag,
+  module: {
+    title: string,
+    text: [],
+    main_tag: {
+      name: string,
+      slug: string,
+    },
+  } | null,
 }
 
 export interface RequiredSkillProgress {
@@ -39,10 +45,13 @@ export async function loadRequiredSkills(): Promise<RequiredSkill[]> {
         "slug": slug.current,
         importance,
         key_points,
-        "module_tag": module_tag-> {
-          name,
-          "slug": slug.current,
-          color,
+        "module": module-> {
+          title,
+          "text": select(count(detailed_text) > 0 => detailed_text, short_text),
+          "main_tag": main_tag-> {
+            name,
+            "slug": slug.current,
+          },
         },
       }`
   );
