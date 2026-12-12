@@ -13,11 +13,6 @@ export function ModuleAdditionalTagListInput(props: any) {
   return ModuleTagListInput(props, moduleType, null);
 }
 
-export function RequiredSkillModuleTagListInput(props: any) {
-  // This will eventually need to be expanded as more module types are added.
-  return ModuleTagListInput(props, 'beginners', 'module_tag')
-}
-
 function ModuleTagListInput(props: any, moduleType: string | undefined, tagField: string | null) {
   const [ moduleTags, setModuleTags ] = useState([]);
   const sanityClient = useClient({ apiVersion: '2025-04-15' }).withConfig({ perspective: 'published' });

@@ -1,7 +1,7 @@
 import { defineField, defineType } from 'sanity';
 import { REQUIRED_SKILL_STAGES } from '@ord/shared';
 import { AutoFilledSlugInput } from '../components/autoFilledSlugInput';
-import { RequiredSkillModuleTagListInput } from '../components/moduleTagListInput';
+import { RequiredSkillModuleListInput } from '../components/groupedModuleListInput';
 
 export const requiredSkillType = defineType({
   name: 'required_skill',
@@ -48,16 +48,16 @@ export const requiredSkillType = defineType({
       of: [{ type: 'string' }],
     }),
     defineField({
-      name: 'module_tag',
-      title: 'Tag for related modules',
-      description: 'Tag for recommended related modules',
+      name: 'module',
+      title: 'Module',
+      description: 'Module shown with this skill on the required skills page',
       type: 'reference',
-      to: [{ type: 'module_tag' }],
+      to: [{ type: 'module' }],
       options: {
         disableNew: true,
       },
       components: {
-        input: RequiredSkillModuleTagListInput,
+        input: RequiredSkillModuleListInput,
       },
     }),
     defineField({

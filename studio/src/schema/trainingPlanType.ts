@@ -1,6 +1,6 @@
 import { defineField, defineType } from 'sanity';
 import { AutoFilledSlugInput } from '../components/autoFilledSlugInput';
-import { GroupedModuleListInput } from '../components/groupedModuleListInput';
+import { TrainingPlanModuleListInput } from '../components/groupedModuleListInput';
 import { isTrainingPlanSlugUnique } from '../components/isTrainingPlanSlugUnique';
 import { TrainingModuleListField } from '../components/trainingModuleListField';
 
@@ -82,7 +82,7 @@ export const trainingPlanType = defineType({
             disableNew: true,
           },
           components: {
-            input: GroupedModuleListInput,
+            input: TrainingPlanModuleListInput,
           },
         },
       ],
