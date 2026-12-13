@@ -17,7 +17,7 @@ Sanity Studio located under `studio` for the database serving content to the ORD
 - **Footage**: Links to footage on YouTube and Twitch of games and scrimmages.
 - **Beginners training plans**: Detailed lesson plans used to run beginners training sessions.
 - **Beginners modules**: Individual drills categorized by tags which are used to compose training plans.
-- **Required skill tracking**: Tracking of skills required to pass the beginners course on an individual basis, so that coaches can give beginners direct and transparent feedback on what skills need progress.
+- **Required skills progress**: Tracked progress of skills required to pass the beginners course on an individual basis, so that coaches can give beginners direct and transparent feedback on what skills need progress.
 - **Feedback**: Historical log of feedback provided from team captains to team members, or from team members to themselves.
 - **Useful resources**: Links to important team documents and general information.
 

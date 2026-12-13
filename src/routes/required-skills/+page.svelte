@@ -30,7 +30,7 @@
   <CrumbPage>Required Skills</CrumbPage>
 </Crumb>
 
-<h1 class="text-2xl font-semibold">Required Skills Tracking</h1>
+<h1 class="text-2xl font-semibold">Required Skills Progress</h1>
 
 {#each REQUIRED_SKILL_STAGES as stage}
   {@const skills = data.required_skills.get(stage)}

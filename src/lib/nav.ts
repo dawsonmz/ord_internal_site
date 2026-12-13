@@ -74,9 +74,9 @@ export const navGroups: NavGroup[] = [
         description: 'View the individual drills used to assemble beginners training plans.',
       },
       {
-        label: 'Skills Tracking',
+        label: 'Skills Progress',
         url: '/required-skills',
-        description: 'Track individual skills progress toward completion of beginners program.',
+        description: 'See progress on individual skills required for completion of beginners program.',
       },
     ],
   },
