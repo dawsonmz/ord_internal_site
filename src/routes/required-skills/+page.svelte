@@ -51,55 +51,68 @@
   {/if}
 {/each}
 
+{#snippet skaterCard(user: User)}
+  <div class="flex flex-col gap-3 border border-(--light-color) bg-white dark:bg-(--dark-color) rounded-md shadow-md p-3">
+    <div>
+      <a class="flex justify-between strong-hover" href="/required-skills/{dropUserIdPrefix(user.user_id)}">
+        <div class="font-semibold">
+          {user.name}
+        </div>
+        <ChevronRight />
+      </a>
+    </div>
+
+    {#each REQUIRED_SKILL_STAGES as stage}
+      {@const skills = data.required_skills.get(stage)}
+      {#if skills}
+        <div class="flex flex-col gap-2">
+          <div class="muted-text text-xs uppercase">
+            {stage}
+          </div>
+          <div class="flex flex-wrap gap-2">
+            {#each skills as skill, index (skill.slug)}
+              {@const progress = data.required_skill_progress.get(user.user_id)?.[skill.slug] ?? 'Not started'}
+              <Tooltip openDelay={200} closeOnPointerDown={true}>
+                <Tooltip.Trigger
+                    class="progress-dot {classByProgress[progress]}"
+                    onclick={() => {
+                      target = { user, skill, progress };
+                      skillDialog.open();
+                    }}
+                >
+                  {index + 1}
+                </Tooltip.Trigger>
+                <Portal>
+                  <Tooltip.Positioner>
+                    <Tooltip.Content class="bg-(--dark-color) text-white text-sm rounded shadow-md px-2 py-1">
+                      {skill.title}
+                    </Tooltip.Content>
+                  </Tooltip.Positioner>
+                </Portal>
+              </Tooltip>
+            {/each}
+          </div>
+        </div>
+      {/if}
+    {/each}
+  </div>
+{/snippet}
+
 <div class="flex flex-col gap-4">
   <h2 class="font-bold text-lg">Skaters</h2>
   {#each data.users as user (user.user_id)}
-    <div class="flex flex-col gap-3 border border-(--light-color) bg-white dark:bg-(--dark-color) rounded-md shadow-md p-3">
-      <div>
-        <a class="flex justify-between strong-hover" href="/required-skills/{dropUserIdPrefix(user.user_id)}">
-          <div class="font-semibold">
-            {user.name}
-          </div>
-          <ChevronRight />
-        </a>
-      </div>
-
-      {#each REQUIRED_SKILL_STAGES as stage}
-        {@const skills = data.required_skills.get(stage)}
-        {#if skills}
-          <div class="flex flex-col gap-2">
-            <div class="muted-text text-xs uppercase">
-              {stage}
-            </div>
-            <div class="flex flex-wrap gap-2">
-              {#each skills as skill, index (skill.slug)}
-                {@const progress = data.required_skill_progress.get(user.user_id)?.[skill.slug] ?? 'Not started'}
-                <Tooltip openDelay={200} closeOnPointerDown={true}>
-                  <Tooltip.Trigger
-                      class="progress-dot {classByProgress[progress]}"
-                      onclick={() => {
-                        target = { user, skill, progress };
-                        skillDialog.open();
-                      }}
-                  >
-                    {index + 1}
-                  </Tooltip.Trigger>
-                  <Portal>
-                    <Tooltip.Positioner>
-                      <Tooltip.Content class="bg-(--dark-color) text-white text-sm rounded shadow-md px-2 py-1">
-                        {skill.title}
-                      </Tooltip.Content>
-                    </Tooltip.Positioner>
-                  </Portal>
-                </Tooltip>
-              {/each}
-            </div>
-          </div>
-        {/if}
-      {/each}
-    </div>
+    {@render skaterCard(user)}
   {/each}
 </div>
+
+{#if data.graduated_users.length > 0}
+  <div class="flex flex-col gap-4">
+    <h2 class="font-bold text-lg">Graduated Skaters</h2>
+    {#each data.graduated_users as user (user.user_id)}
+      {@render skaterCard(user)}
+    {/each}
+  </div>
+{/if}
 
 <RequiredSkillDialog
     bind:this={skillDialog}

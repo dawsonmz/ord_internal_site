@@ -21,23 +21,25 @@
 </Crumb>
 
 <h1 class="sr-only">Updates</h1>
-<div class="flex flex-col gap-1 bottom-faded-border">
+<div class="flex flex-col gap-8">
   {#each data.posts as post}
-    <h2 id={post.slug} class="text-2xl sm:text-3xl font-semibold">
-      {post.title}
-    </h2>
-    <div class="flex gap-1 items-center">
-      <div class="text-lg sm:text-xl subheading">
-        {formatDateTextWithWeekdayAndYear(post.date)}
+    <article class="flex flex-col gap-1 bottom-faded-border">
+      <h2 id={post.slug} class="text-2xl sm:text-3xl font-semibold">
+        {post.title}
+      </h2>
+      <div class="flex gap-1 items-center">
+        <div class="text-lg sm:text-xl subheading">
+          {formatDateTextWithWeekdayAndYear(post.date)}
+        </div>
+        <Dot />
+        <a class="strong-hover" href="/updates#{post.slug}">
+          <Link size={20}/>
+        </a>
       </div>
-      <Dot />
-      <a class="strong-hover" href="/updates#{post.slug}">
-        <Link size={20}/>
-      </a>
-    </div>
-    <div class="text-md italic">By {post.author}</div>
-    <div class="rich-text mt-4">
-      <PortableText value={post.post} {components} />
-    </div>
+      <div class="text-md italic">By {post.author}</div>
+      <div class="rich-text mt-4">
+        <PortableText value={post.post} {components} />
+      </div>
+    </article>
   {/each}
 </div>

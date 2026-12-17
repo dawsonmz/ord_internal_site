@@ -13,20 +13,19 @@ export async function load({ locals, platform }) {
   }
   const cache = usersCache(platform);
 
-  // Only active beginners are loaded here. Graduated beginners can still view their own page, but
-  // coaches only need an overview of active beginners.
-  const users = (await getAllUsers(cache))
-      .filter(user => user.roles.includes('beginner') && !user.roles.includes('graduated_beginner'))
-      .sort((lhs, rhs) => lhs.name.localeCompare(rhs.name));
+  const users = (await getAllUsers(cache)).sort((lhs, rhs) => lhs.name.localeCompare(rhs.name));
+  const activeUsers = users.filter(user => user.roles.includes('beginner') && !user.roles.includes('graduated_beginner'));
+  const graduatedUsers = users.filter(user => user.roles.includes('graduated_beginner'));
   const [ requiredSkills, requiredSkillProgress ] = await Promise.all(
       [
         loadRequiredSkills(),
-        loadRequiredSkillProgressForAll(users.map(user => user.user_id)),
+        loadRequiredSkillProgressForAll([ ...activeUsers, ...graduatedUsers ].map(user => user.user_id)),
       ]
   );
 
   return {
-    users: users,
+    users: activeUsers,
+    graduated_users: graduatedUsers,
     required_skills: Map.groupBy(requiredSkills, skill => skill.stage),
     required_skill_progress: requiredSkillProgress,
   };
