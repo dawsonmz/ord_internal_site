@@ -23,7 +23,7 @@
 <h1 class="sr-only">Updates</h1>
 <div class="flex flex-col gap-8">
   {#each data.posts as post}
-    <article class="flex flex-col gap-1 bottom-faded-border">
+    <article class="flex flex-col gap-1 bottom-faded-border pb-8!">
       <h2 id={post.slug} class="text-2xl sm:text-3xl font-semibold">
         {post.title}
       </h2>
